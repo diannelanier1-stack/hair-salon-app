@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./App.css";
-
+import { supabase } from "./supabase";
 function App() {
   const [role, setRole] = useState(null);
   const [page, setPage] = useState("dashboard");
@@ -30,7 +30,17 @@ function App() {
     ];
   });
 
-  function addAppointment(newAppointment) {
+  async function addAppointment(newAppointment) {
+  const { error } = await supabase
+    .from("appointments")
+    .insert([newAppointment]);
+
+  if (error) {
+    console.log(error);
+    alert("Database error");
+    return;
+  }
+
   const updated = [newAppointment, ...appointments];
 
   setAppointments(updated);
