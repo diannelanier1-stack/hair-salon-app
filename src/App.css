@@ -1,0 +1,142 @@
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  background: #f7f3ee;
+  color: #1f1a17;
+}
+
+.login-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1f1a17, #7a4a32);
+}
+
+.login-card {
+  background: #fffaf4;
+  padding: 45px;
+  border-radius: 24px;
+  width: 380px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,.25);
+}
+
+.login-card h1 {
+  color: #7a4a32;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.login-card p {
+  color: #5c4a3f;
+}
+
+button {
+  background: #7a4a32;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 14px;
+  cursor: pointer;
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #5b3323;
+}
+
+button.secondary {
+  background: #1f1a17;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+aside {
+  width: 260px;
+  background: #1f1a17;
+  color: white;
+  padding: 26px;
+}
+
+aside h2 {
+  color: #d6a86c;
+  margin-bottom: 30px;
+}
+
+aside button {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: transparent;
+  text-align: left;
+  color: white;
+}
+
+aside button:hover {
+  background: #7a4a32;
+}
+
+main {
+  flex: 1;
+  padding: 36px;
+}
+
+main h1 {
+  color: #7a4a32;
+}
+
+.cards,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.card,
+.service-card,
+.form-card,
+.list-item {
+  background: #fffaf4;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.08);
+  border: 1px solid #ead8c6;
+}
+
+.card h2,
+.service-card h2,
+.service-card strong {
+  color: #7a4a32;
+}
+
+.service-card svg {
+  color: #d6a86c;
+}
+
+.list-item {
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid #d9c5b3;
+  background: white;
+}
+
+textarea {
+  min-height: 90px;
+}
