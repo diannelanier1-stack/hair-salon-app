@@ -36,7 +36,28 @@ function App() {
   useEffect(() => {
     fetchAppointments();
   }, []);
+async function deleteAppointment(id) {
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this appointment?"
+  );
 
+  if (!confirmDelete) return;
+
+  const { data, error } = await supabase
+    .from("appointments")
+    .delete()
+    .eq("id", id)
+    .select();
+
+  if (error) {
+    console.error("Error deleting appointment:", error);
+    alert(error.message);
+    return;
+  }
+
+  console.log("Deleted appointment:", data);
+  await fetchAppointments();
+}
   function handleChange(e) {
     const { name, value } = e.target;
 
@@ -176,6 +197,10 @@ function App() {
                   <p><strong>Date:</strong> {appointment.date}</p>
                   <p><strong>Time:</strong> {appointment.time}</p>
                   <p><strong>Notes:</strong> {appointment.notes}</p>
+                <button onClick={() => deleteAppointment(appointment.id)}>
+
+  Delete Appointment
+</button> 
                 </div>
               ))}
             </div>
